@@ -23,4 +23,58 @@ public partial class MainWindowViewModel : ViewModelBase
     private string _fillColor = "#3498DB";   // Цвет
     [ObservableProperty]
     private string _errorMessage = string.Empty;  // Текст ошибки, если заполнены не все поля
+    [RelayCommand]
+    private void CreateShape()
+    {
+        
+        if (double.TryParse(Size, out double number))  // Проверка размера
+        {
+            if(number <= 0) {
+                ErrorMessage = "Размер должен быть положительным";
+                return;
+            }
+        }
+        else
+        {
+            ErrorMessage = "Должно быть число";
+                return;
+        }
+        if(double.TryParse(CoordX, out double Xout))  // Проверка координаты X
+        {
+            if(Xout <= 0) {
+                ErrorMessage = "Размер должен быть положительным";
+                return;
+            }
+        }
+        else
+        {
+            ErrorMessage = "Должно быть число";
+                return;
+        }
+        if(double.TryParse(CoordY, out double Yout))  // Проверка координаты Y
+        {
+            if(Yout <= 0) {
+                ErrorMessage = "Размер должен быть положительным";
+                return;
+            }
+        }
+        else
+        {
+            ErrorMessage = "Должно быть число";
+                return;
+        } 
+        if(string.IsNullOrWhiteSpace(ShapeName))  // Проверка имени
+        {
+            ErrorMessage = "Введите имя";
+            return;
+        }
+        if(string.IsNullOrWhiteSpace(FillColor))
+        {
+            ErrorMessage = "Введите цвет";
+            return;
+        }
+
+        ErrorMessage = "Все нормально";
+
+    }
 }
