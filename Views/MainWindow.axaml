@@ -9,12 +9,49 @@
         Icon="/Assets/avalonia-logo.ico"
         Title="VectorShapes">
 
-    <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainWindowViewModel/>
-    </Design.DataContext>
-
-    <TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-
+    <Grid ColumnDefinitions="200, *" >
+        <Border Grid.Column="0" Background="#BACECE">
+            <StackPanel Orientation="Vertical" Spacing="10">
+                <Border VerticalAlignment="Center">
+                    <TextBlock Text="Создать фигуру" FontSize="18" VerticalAlignment="Center" Foreground="Black"/>
+                </Border>
+                <ComboBox Width="200" PlaceholderText="Выбор" PlaceholderForeground="#C7C7C7">
+                    <ComboBoxItem Content="Круг"/>
+                    <ComboBoxItem Content="Квадрат"/>
+                </ComboBox>
+                <Grid ColumnDefinitions="Auto, 70, Auto, 70">
+                    <Border Grid.Column="0">
+                        <TextBlock Text="X" Margin="5" FontSize="24" Foreground="Black" HorizontalAlignment="Center"/>
+                    </Border>
+                    <Border Grid.Column="1">
+                        <TextBox Watermark="X" HorizontalAlignment="Center" VerticalContentAlignment="Center" FontSize="18"/>
+                    </Border>
+                    <Border Grid.Column="2">
+                        <TextBlock Text="Y" Margin="5" FontSize="24" Foreground="Black" HorizontalAlignment="Center"/>
+                    </Border>
+                    <Border Grid.Column="3">
+                        <TextBox Watermark="Y" HorizontalAlignment="Center" VerticalContentAlignment="Center" FontSize="18"/>
+                    </Border>
+                </Grid>
+                <Border>
+                    <TextBlock Text="Имя" FontSize="18" Foreground="Black" />
+                </Border>
+                <Border>
+                    <TextBox Watermark="Имя"/>
+                </Border>   
+                <Border>
+                    <TextBlock Text="Цвет" FontSize="18" Foreground="Black" />
+                </Border>    
+                <Border>
+                    <TextBox Watermark="Цвет"/>
+                </Border>   
+                <Border HorizontalAlignment="Center">
+                    <Button Content="Создай" BorderBrush="Black" BorderThickness="1" Foreground="Black"/>
+                </Border> 
+            </StackPanel>
+        </Border>
+        <Border Grid.Column="1" Background="#808080" BorderBrush="#0B0E13">
+            <Canvas ClipToBounds="True"/>
+        </Border>
+    </Grid>
 </Window>
