@@ -6,8 +6,14 @@ using VectorShapes.Models;
     public abstract class ShapeBase
     {
         public Point2D Position {get; set;}
-        public abstract string Name { get; }
-        public string FillColor { get; set; } = "#3498DB";
+        public string Name { get; } 
+        public string FillColor { get; set; }
         public abstract double CalculateArea();
+        protected ShapeBase(Point2D position, string name, string cl)
+        {
+            Position = position;
+            Name = name;
+            FillColor = cl;
+        }
     }
 }
