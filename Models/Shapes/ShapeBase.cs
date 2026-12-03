@@ -7,6 +7,7 @@ using VectorShapes.Models;
     {
         public Point2D Position {get; set;}
         public abstract string Name { get; }
+        public string FillColor { get; set; } = "#3498DB";
         public abstract double CalculateArea();
     }
 }
