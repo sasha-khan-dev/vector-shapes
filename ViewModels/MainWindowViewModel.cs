@@ -2,12 +2,13 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using VectorShapes.Models.Shapes;
+using System.Text.RegularExpressions;
 
 namespace VectorShapes.ViewModels;
 
 public partial class MainWindowViewModel : ViewModelBase
 {
-    public ObservableCollection<ShapeBase> ShapesInList {get;} //Список фигур на холсте
+    public ObservableCollection<ShapeBase> ShapesInList {get;} = new();//Список фигур на холсте
 
     [ObservableProperty]
     private int _selectedShapeIndex; // 0 - Круг; 1 - Квадрат
@@ -23,6 +24,8 @@ public partial class MainWindowViewModel : ViewModelBase
     private string _fillColor = "#3498DB";   // Цвет
     [ObservableProperty]
     private string _errorMessage = string.Empty;  // Текст ошибки, если заполнены не все поля
+
+    private static readonly Regex HexColorRegex = new(@"^#[0-9a-fA-F]{6}$", RegexOptions.Compiled);  // Для проверки формата цвета
     [RelayCommand]
     private void CreateShape()
     {
@@ -73,8 +76,19 @@ public partial class MainWindowViewModel : ViewModelBase
             ErrorMessage = "Введите цвет";
             return;
         }
+        else
+        {
+            if(!IsValidHexColor(FillColor))
+            {
+                ErrorMessage = "Введите цвет в формате #RRGGBB";
+                return;
+            }
+        }
 
         ErrorMessage = "Все нормально";
-
+    }
+    public static bool IsValidHexColor(string? input)
+    {
+        return !string.IsNullOrWhiteSpace(input) && HexColorRegex.IsMatch(input);
     }
 }
