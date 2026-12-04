@@ -5,6 +5,7 @@ using VectorShapes.Models.Shapes;
 using VectorShapes.ViewModels.Shapes;
 using System.Text.RegularExpressions;
 using VectorShapes.Models;
+using System.Runtime.InteropServices;
 
 namespace VectorShapes.ViewModels;
 
@@ -88,9 +89,19 @@ public partial class MainWindowViewModel : ViewModelBase
         }
 
         ErrorMessage = "Все нормально";
-        var position = new Point2D(double.Parse(CoordX), double.Parse(CoordY));
-        var circleModel = new Circle(position, ShapeName, FillColor, double.Parse(Size));
-        ShapesInList.Add(new CircleViewModel(circleModel));
+
+        if(SelectedShapeIndex == 0)
+        {
+            var position = new Point2D(double.Parse(CoordX), double.Parse(CoordY));
+            var circleModel = new Circle(position, ShapeName, FillColor, double.Parse(Size));
+            ShapesInList.Add(new CircleViewModel(circleModel));
+        }
+        if(SelectedShapeIndex == 1)
+        {
+            var position = new Point2D(double.Parse(CoordX), double.Parse(CoordY));
+            var squareModel = new Square(position, ShapeName, FillColor, double.Parse(Size));
+            ShapesInList.Add(new SquareViewModel(squareModel));
+        }
     }
     public static bool IsValidHexColor(string? input)
     {

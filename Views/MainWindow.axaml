@@ -83,6 +83,11 @@
                                  Height="{Binding Diameter}" 
                                  Fill="{Binding FillBrush}"/>
                     </DataTemplate>
+                    <DataTemplate x:DataType="shapes:SquareViewModel">
+                        <Rectangle Width="{Binding Side}"
+                                   Height="{Binding Side}"
+                                   Fill="{Binding FillBrush}"/>
+                    </DataTemplate>
                 </ItemsControl.DataTemplates>
 
             </ItemsControl>
