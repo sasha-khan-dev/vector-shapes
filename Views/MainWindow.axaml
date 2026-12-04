@@ -3,6 +3,7 @@
         xmlns:vm="using:VectorShapes.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:shapes="using:VectorShapes.ViewModels.Shapes"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="VectorShapes.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
@@ -15,16 +16,16 @@
                 <Border VerticalAlignment="Center">
                     <TextBlock Text="Создать фигуру" FontSize="18" VerticalAlignment="Center" Foreground="Black"/>
                 </Border>
-                <ComboBox Width="200" PlaceholderText="Выбор" PlaceholderForeground="#C7C7C7">
+                <ComboBox SelectedIndex="{Binding SelectedShapeIndex}" Width="200" PlaceholderText="Выбор" PlaceholderForeground="#C7C7C7">
                     <ComboBoxItem Content="Круг"/>
                     <ComboBoxItem Content="Квадрат"/>
                 </ComboBox>
                 <Grid ColumnDefinitions="80, 100">
-                    <Border Grid.Column="0">
-                        <TextBlock Text="Размер" FontSize="18" VerticalAlignment="Center" Foreground="Black"/>
+                   <Border Grid.Column="0">
+                       <TextBlock Text="Размер" FontSize="18" VerticalAlignment="Center" Foreground="Black"/>
                     </Border>
                     <Border Grid.Column="1">
-                        <TextBox Watermark="Сторона" Width="122" HorizontalAlignment="Center" VerticalContentAlignment="Center" FontSize="18"/>
+                        <TextBox Text="{Binding Size}" Watermark="Сторона" Width="122" HorizontalAlignment="Center" VerticalContentAlignment="Center" FontSize="18"/>
                     </Border> 
                 </Grid>
                 <Grid ColumnDefinitions="Auto, 70, Auto, 70">
@@ -32,34 +33,59 @@
                         <TextBlock Text="X" Margin="5" FontSize="24" Foreground="Black" HorizontalAlignment="Center"/>
                     </Border>
                     <Border Grid.Column="1">
-                        <TextBox Watermark="X" HorizontalAlignment="Center" VerticalContentAlignment="Center" FontSize="18"/>
+                        <TextBox Text="{Binding CoordX}" Watermark="X" HorizontalAlignment="Center" VerticalContentAlignment="Center" FontSize="18"/>
                     </Border>
                     <Border Grid.Column="2">
                         <TextBlock Text="Y" Margin="5" FontSize="24" Foreground="Black" HorizontalAlignment="Center"/>
                     </Border>
                     <Border Grid.Column="3">
-                        <TextBox Watermark="Y" HorizontalAlignment="Center" VerticalContentAlignment="Center" FontSize="18"/>
+                        <TextBox Text="{Binding CoordY}" Watermark="Y" HorizontalAlignment="Center" VerticalContentAlignment="Center" FontSize="18"/>
                     </Border>
                 </Grid>
                 <Border>
                     <TextBlock Text="Имя" FontSize="18" Foreground="Black" />
                 </Border>
                 <Border>
-                    <TextBox Watermark="Имя"/>
+                    <TextBox Text="{Binding ShapeName}" Watermark="Имя"/>
                 </Border>   
                 <Border>
                     <TextBlock Text="Цвет" FontSize="18" Foreground="Black" />
                 </Border>    
                 <Border>
-                    <TextBox Watermark="Цвет"/>
+                    <TextBox Text="{Binding FillColor}" Watermark="Цвет"/>
                 </Border>   
                 <Border HorizontalAlignment="Center">
-                    <Button Content="Создай" BorderBrush="Black" BorderThickness="1" Foreground="Black"/>
+                    <Button Command="{Binding CreateShapeCommand}" Content="Создай" BorderBrush="Black" BorderThickness="1" Foreground="Black"/>
+                </Border> 
+                <Border>
+                    <TextBlock Text="{Binding ErrorMessage}" FontSize="18" HorizontalAlignment="Center" TextWrapping="Wrap" Foreground="#B12968" />
                 </Border> 
             </StackPanel>
         </Border>
-        <Border Grid.Column="1" Background="#808080" BorderBrush="#0B0E13">
-            <Canvas ClipToBounds="True"/>
+        <Border Grid.Column="1" Background="#808080" BorderBrush="#0B0E13" BorderThickness="1">
+            <ItemsControl ItemsSource="{Binding ShapesInList}" Background="#F5F5F5">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <Canvas ClipToBounds="True" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemContainerTheme>
+                    <ControlTheme TargetType="ContentPresenter" x:DataType="shapes:ShapeViewModel">
+                        <Setter Property="Canvas.Left" Value="{Binding X}"/>
+                        <Setter Property="Canvas.Top" Value="{Binding Y}"/>
+                    </ControlTheme>
+                </ItemsControl.ItemContainerTheme>
+
+                <ItemsControl.DataTemplates>
+                    <DataTemplate x:DataType="shapes:CircleViewModel">
+                        <Ellipse Width="{Binding Diameter}" 
+                                 Height="{Binding Diameter}" 
+                                 Fill="Coral" />
+                    </DataTemplate>
+                </ItemsControl.DataTemplates>
+
+            </ItemsControl>
         </Border>
     </Grid>
 </Window>
