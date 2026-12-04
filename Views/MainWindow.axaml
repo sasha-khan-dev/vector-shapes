@@ -81,7 +81,7 @@
                     <DataTemplate x:DataType="shapes:CircleViewModel">
                         <Ellipse Width="{Binding Diameter}" 
                                  Height="{Binding Diameter}" 
-                                 Fill="Coral" />
+                                 Fill="{Binding FillBrush}"/>
                     </DataTemplate>
                 </ItemsControl.DataTemplates>
 

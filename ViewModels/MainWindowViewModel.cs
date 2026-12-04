@@ -2,13 +2,15 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using VectorShapes.Models.Shapes;
+using VectorShapes.ViewModels.Shapes;
 using System.Text.RegularExpressions;
+using VectorShapes.Models;
 
 namespace VectorShapes.ViewModels;
 
 public partial class MainWindowViewModel : ViewModelBase
 {
-    public ObservableCollection<ShapeBase> ShapesInList {get;} = new();//Список фигур на холсте
+    public ObservableCollection<ShapeViewModel> ShapesInList {get;} = new();//Список фигур на холсте
 
     [ObservableProperty]
     private int _selectedShapeIndex; // 0 - Круг; 1 - Квадрат
@@ -86,6 +88,9 @@ public partial class MainWindowViewModel : ViewModelBase
         }
 
         ErrorMessage = "Все нормально";
+        var position = new Point2D(double.Parse(CoordX), double.Parse(CoordY));
+        var circleModel = new Circle(position, ShapeName, FillColor, double.Parse(Size));
+        ShapesInList.Add(new CircleViewModel(circleModel));
     }
     public static bool IsValidHexColor(string? input)
     {
