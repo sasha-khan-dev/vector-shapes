@@ -47,8 +47,8 @@ public partial class MainWindowViewModel : ViewModelBase
         }
         if(double.TryParse(CoordX, out double Xout))  // Проверка координаты X
         {
-            if(Xout <= 0) {
-                ErrorMessage = "Размер должен быть положительным";
+            if(Xout < 0) {
+                ErrorMessage = "X не должен быть отрицательным";
                 return;
             }
         }
@@ -59,8 +59,8 @@ public partial class MainWindowViewModel : ViewModelBase
         }
         if(double.TryParse(CoordY, out double Yout))  // Проверка координаты Y
         {
-            if(Yout <= 0) {
-                ErrorMessage = "Размер должен быть положительным";
+            if(Yout < 0) {
+                ErrorMessage = "Y не должен быть отрицательным";
                 return;
             }
         }
